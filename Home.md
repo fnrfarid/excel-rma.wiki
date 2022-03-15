@@ -171,11 +171,11 @@ Request Body:
   "warrantyAppURL" : "http://warranty.localhost:4800",
   "frontendClientId" : "e1c60f6992",
   "backendClientId" : "d4f775e6f4",
-  "serviceAccountUser" : "service@castlecraft.in",
-  "serviceAccountSecret" : "<ask-team-member>",
-  "authServerURL" : "https://v12default.mntechnique.com",
-  "serviceAccountApiKey" : "<ask-team-member>",
-  "serviceAccountApiSecret" : "<ask-team-member>"
+  "serviceAccountUser" : "service@erpnext.com",
+  "serviceAccountSecret" : "<create  a service account>",
+  "authServerURL" : "https://erpnext.localhost",
+  "serviceAccountApiKey" : "<created account>",
+  "serviceAccountApiSecret" : "<created account>"
 }
 ```
 
