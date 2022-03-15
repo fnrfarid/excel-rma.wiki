@@ -1,14 +1,16 @@
-How to start RMA Server
+**How to start RMA Server**
+
 Let's get an understanding of the project and how things are structured.
 
 Let's begin with cloning the project and open this in a text editor.
 
-git clone https://github.com/fnrfarid/excel-rma
+`git clone https://github.com/fnrfarid/excel-rma`
 
 ![image](https://user-images.githubusercontent.com/31440952/157432523-9661c0f5-fecb-4ae1-b919-0611b91ab4d4.png)
 
-What is this?
-RMA-Server
+**What is this?**
+
+**RMA-Server**
 
 Excel-RMA is a project meant for warranty management and extending features of ERPNext
 
@@ -16,58 +18,81 @@ Excel-RMA is a project meant for warranty management and extending features of E
 * Lies in packages/rma-server
 * A Rest-API server built with NestJS.
 * Uses MongoDB as its database.
-What do we need?
+
+**What do we need?**
+
 For rma-server to start we would need 2 things.
 
 * Get a MongoDB container running.
 * Create 2 users on mongo
 * a user for rma-server to maintain a Database.
 * a user for shared token-cache, so services can have a common cache.
-Where to begin?
-Start with creating a .env file on the root of the project. i.e. inside excel-rma/.env
 
-Copy env-example as .env. Using this we will provide an environment to create our MongoDB container.
+**Where to begin?**
+
+Start with creating a .env file on the root of the project. i.e. inside `excel-rma/.env`
+
+Copy `env-example` as `.env`. Using this we will provide an environment to create our MongoDB container.
 
 `cp env-example .env`
+
 Use this command to compose/start a container.
 
 `docker-compose -p excel-rma -f docker/backing-services/docker-compose-mongo.yml up -d`
-You should see something like following :
 
-`Creating network "excel-rma_default" with the default driver`
-`Creating volume "excel-rma_mongo-vol" with default driver`
-`Creating excel-rma_fix-mongodb-permissions_1 ... done`
-`Creating excel-rma_mongo_1                   ... done`
+You should see something like following :
+```
+Creating network "excel-rma_default" with the default driver
+Creating volume "excel-rma_mongo-vol" with default driver
+Creating excel-rma_fix-mongodb-permissions_1 ... done
+Creating excel-rma_mongo_1                   ... done
+```
+
 To check if MongoDB is running use
 
-docker ps
-lets test and login as root (environment that we gave in our last .env). this should log you into mongoDB.
+`docker ps`
 
-mongo -u root --authenticationDatabase admin -p admin
-run show dbs; and you must see something like this :
+let's test and login as root (environment that we gave in our last .env). this should log you into mongoDB.
 
+`mongo -u root --authenticationDatabase admin -p admin`
+
+run `show dbs`; and you must see something like this :
+
+```
 > show dbs
 admin   0.000GB
 config  0.000GB
 local   0.000GB
-Something went wrong?
+```
+
+**Something went wrong?**
+
 Note. if you see errors flagging possible reason could be. invalid or miss placed .env file and where your running docker-compose command from try to debug.
 
 worst case try to reset docker and try again. to clean up your docker.
 
+```
 docker stop $(docker ps -a -q)
 docker system prune -f && docker volume prune -f
-Now let's go to rma-server and try to run it.
+```
+
+**Now let's go to rma-server and try to run it.**
+
 1st we have to create a new .env file for our app so it could connect to mongoDB.
 
-Copy env-example to .env file inside packages/rma-server/.env
+Copy `env-example` to `.env` file inside packages/rma-server/.env
 
+```
 cd packages/rma-server
 cp env-example .env
-Next, let's run our server.
+```
 
+Next, let's run our server.
+```
 npm i
 npm run start:debug
+```
+
 Note:
 
 If you see something like this
@@ -76,6 +101,7 @@ If you see something like this
 
 Possible reasons could be invalid mongo user or .env. you can create a mongo user by: change that constants with your environment accordingly.
 
+```
 mongo rma-server \
         --host localhost \
         --port 27017 \
@@ -91,23 +117,34 @@ mongo cache-db \
         -p $MONGODB_ROOT_PASSWORD \
         --authenticationDatabase admin \
         --eval "db.createUser({user: 'cache-db', pwd: '$MONGODB_PASSWORD', roles:[{role:'dbOwner', db: 'cache-db'}], passwordDigestor: 'server'});"
+```
+
+
 You should see something like this, we are good to go, it's done.
 
 ![image](https://user-images.githubusercontent.com/31440952/157432886-7417f9bf-9722-4adc-b4d1-d674300515b2.png)
 
-What about frontend(s)?
+**What about frontend(s)?**
+
 This app has 2 frontends
 
-packages/rma-frontend
-packages/rma-warranty
-How to start rma-frontend?
-`cd packages/rma-frontend`
-`npm i`
-`npm run start`
-How to start rma-warranty?
-`cd packages/rma-warranty`
-`npm i`
-`npm run start`
+* packages/rma-frontend
+* packages/rma-warranty
+
+**How to start rma-frontend?**
+
+```
+cd packages/rma-frontend
+npm i
+npm run start
+```
+
+**How to start rma-warranty?**
+```
+cd packages/rma-warranty
+npm i
+npm run start
+```
 Follow Setup Server Settings, to setup RMA-Server
 
 Setup RMA Server
