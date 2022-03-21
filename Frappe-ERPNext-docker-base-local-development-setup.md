@@ -22,7 +22,7 @@ git clone https://github.com/frappe/frappe_docker.git
 ```
 bench init --skip-redis-config-generation --frappe-branch version-12 --python python3.7 frappe-bench
 cd frappe-bench
-// Add "db_host": "mariadb", in common_site_config file //*****
+// Add "db_host": "mariadb", in common_site_config file  and then continue other commands//*****
 bench set-redis-cache-host redis-cache:6379
 bench set-redis-queue-host redis-queue:6379
 bench set-redis-socketio-host redis-socketio:6379
