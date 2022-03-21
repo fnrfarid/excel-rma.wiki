@@ -37,4 +37,5 @@ bench get-app --branch version-12 excel_erpnext https://gitlab.com/castlecraft/e
 bench --site excel_erpnext.localhost install-app excel_erpnext
 bench start
 ```
-1. Once bench is started, excel_erpnext.localhost will run as the local erpnext setup with our custom frappe app excel_erpnext. You can change the site name, password in the commands above if required. Login user: administrator, pass: admin
+1. Once bench is started, `excel_erpnext.localhost` will run as the local erpnext setup with our custom frappe app excel_erpnext. You can change the site name, password in the commands above if required. `Login user: administrator, pass: admin`
+1. Next is to setup rma-apps locally and connect it with this local erpnext app. Follow this: [RMA Apps local development setup](https://github.com/fnrfarid/excel-rma/wiki/RMA-Apps-local-development-setup)
