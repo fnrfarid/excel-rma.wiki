@@ -33,7 +33,7 @@ bench --site excel_erpnext.localhost clear-cache
 bench get-app --branch version-12 erpnext https://github.com/frappe/erpnext.git
 bench --site excel_erpnext.localhost install-app erpnext
 // install custom excel_erpnext app v12 //*****
-bench get-app --branch version-12 excel_erpnext 
+bench get-app --branch version-12 excel_erpnext https://github.com/fnrfarid/excel_erpnext.git
 bench --site excel_erpnext.localhost install-app excel_erpnext
 bench start
 ```
