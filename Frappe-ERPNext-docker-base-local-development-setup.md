@@ -11,7 +11,7 @@ git clone https://github.com/frappe/frappe_docker.git
 
 `cp -R devcontainer-example .devcontainer`
 
-4. Copy example vscode config for devcontainer from development/vscode-example to development/.vscode. This will setup basic configuration for debugging.
+4. Copy example vscode config for devcontainer from `development/vscode-example` to `development/.vscode`. This will setup basic configuration for debugging.
 
 `cp -R development/vscode-example development/.vscode`
 
