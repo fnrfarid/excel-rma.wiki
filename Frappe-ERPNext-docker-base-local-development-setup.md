@@ -19,7 +19,7 @@ git clone https://github.com/frappe/frappe_docker.git
 
 6. Make sure to run the Docker application in the background. Install remote container extension in VS Code and other necessary extensions. 
 
-7. If remote container extension is installed, Reopening in container will start the container creation process and create docker image and once done, the directory again will be available in VS Code.
+7. **Reopening in container** will start the container creation process and create docker image and once done, the directory again will be available in VS Code.
 
 8. Then from VS Code terminal [create another terminal if needed] and follow the commands 
 
