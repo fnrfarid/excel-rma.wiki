@@ -7,17 +7,21 @@ To setup the docker based development environment for Excel_ERPNext app in Windo
 cd desktop
 git clone https://github.com/frappe/frappe_docker.git
 ```
-3. Open the downloaded folder, copy the `devcontainer-example` folder, raname it to `.devcontainer`.
+3. Open the downloaded folder, copy the `devcontainer-example` folder, raname it to `.devcontainer`. 
 
-1. open `frappe_docker` in VS Code.
+`cp -R devcontainer-example .devcontainer`
 
-1. Make sure to run the Docker application in the background. Install remote container extension in VS Code and other necessary extensions. 
+4. Copy example vscode config for devcontainer from development/vscode-example to development/.vscode. This will setup basic configuration for debugging.
 
-1. If remote container extension is installed, Reopening in container will start the container creation process and create docker image and once done, the directory again will be available in VS Code.
+`cp -R development/vscode-example development/.vscode`
 
-1. Then from VS Code terminal [create another terminal if needed] and follow the instructions from https://github.com/frappe/frappe_docker/tree/develop/development#setup-first-bench  
+5. open `frappe_docker` in VS Code.
 
-###OR Run these commands for faster setup.
+6. Make sure to run the Docker application in the background. Install remote container extension in VS Code and other necessary extensions. 
+
+7. If remote container extension is installed, Reopening in container will start the container creation process and create docker image and once done, the directory again will be available in VS Code.
+
+8. Then from VS Code terminal [create another terminal if needed] and follow the commands 
 
 ```
 bench init --skip-redis-config-generation --frappe-branch version-12 --python python3.7 frappe-bench
@@ -26,16 +30,16 @@ cd frappe-bench
 bench set-redis-cache-host redis-cache:6379
 bench set-redis-queue-host redis-queue:6379
 bench set-redis-socketio-host redis-socketio:6379
-bench new-site excel_erpnext.localhost --mariadb-root-password 123 --admin-password admin --no-mariadb-socket
-bench --site excel_erpnext.localhost set-config developer_mode 1
-bench --site excel_erpnext.localhost clear-cache
+bench new-site erpnext.localhost --mariadb-root-password 123 --admin-password admin --no-mariadb-socket
+bench --site erpnext.localhost set-config developer_mode 1
+bench --site erpnext.localhost clear-cache
 // install base erpnext v12 //*****
 bench get-app --branch version-12 erpnext https://github.com/frappe/erpnext.git
-bench --site excel_erpnext.localhost install-app erpnext
+bench --site erpnext.localhost install-app erpnext
 // install custom excel_erpnext app v12 //*****
 bench get-app --branch version-12 excel_erpnext https://github.com/fnrfarid/excel_erpnext.git
-bench --site excel_erpnext.localhost install-app excel_erpnext
+bench --site erpnext.localhost install-app excel_erpnext
 bench start
 ```
-1. Once bench is started, `excel_erpnext.localhost` will run as the local erpnext setup with our custom frappe app excel_erpnext. You can change the site name, password in the commands above if required. `Login user: administrator, pass: admin`
-1. Next is to setup rma-apps locally and connect it with this local erpnext app. Follow this: [RMA Apps local development setup](https://github.com/fnrfarid/excel-rma/wiki/RMA-Apps-local-development-setup)
+9. Once bench is started, `erpnext.localhost` will run as the local erpnext setup with our custom frappe app excel_erpnext. You can change the site name, password in the commands above if required. `Login user: administrator, pass: admin`
+10. Next is to setup rma-apps locally and connect it with this local erpnext app. Follow this: [RMA Apps local development setup](https://github.com/fnrfarid/excel-rma/wiki/RMA-Apps-local-development-setup)
