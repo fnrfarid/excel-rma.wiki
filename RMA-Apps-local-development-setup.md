@@ -1,3 +1,16 @@
+**Prerequisites**
+
+Install these apps on your PC
+
+* nest js
+* Angular
+* Node
+* NVM
+* Npm
+* Docker-compose
+* Mongo
+
+
 **How to start RMA Server**
 
 Let's get an understanding of the project and how things are structured.
