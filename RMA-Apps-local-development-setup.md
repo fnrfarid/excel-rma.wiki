@@ -43,7 +43,7 @@ For rma-server to start we would need 2 things.
 
 **Where to begin?**
 
-Start with creating a .env file on the root of the project and inside docker/backing_services. i.e. inside `excel-rma/.env`
+Start with creating a .env file on the root of the project and inside `docker/backing_services`. i.e. inside `excel-rma/.env`
 
 Copy `env-example` as `.env`. Using this we will provide an environment to create our MongoDB container.
 
@@ -160,8 +160,8 @@ Run this command from terminal to restore the mongo database.
 
 `mongorestore --db rma-server /home/dump/rma-server -u rma-server -p admin`
 
-1. Now, let's update the server_settings. Login to mongo, use rma-server database
-2. Run the command, change the variables as required. Before running this, generate the serviceAccountApiSecret again for the account and replace it. As we are restoring database, frontend/backend client id doesn't change, service account already exists, check the erpnext site name and then run this.
+1. Now, let's update the server_settings. Login to mongo, `use rma-server` database
+2. Run the command, change the variables as required. Before running this, generate the `serviceAccountApiSecret` again for the account and replace it. As we are restoring database, frontend/backend client id doesn't change, service account already exists, check the erpnext site name and then run this.
 
 ```
 db.server_settings.updateOne({},{
