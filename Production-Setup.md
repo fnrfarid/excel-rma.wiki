@@ -360,9 +360,9 @@ and start Deploy the container again.
 
 ### Getting started with RMA Server [Custom Apps Installations]
 
-**Add MongoDB Stack**
+**Add `mongodb` Stack**
 
-Add the yaml configuration from MongoDB Stack yaml
+Add the yaml configuration from `mongodb` Stack yaml
 Use Environment variables:
 
 * MONGODB_ROOT_PASSWORD=SecretPassword
@@ -401,20 +401,20 @@ Let the MongoBD Database run completely and from the terminal:
 
 Add cache-db database credentials:
 
-Execute following command in mongodb container. Change the SecretPassword to desired password.
+Execute following command in `mongodb` container. Change the SecretPassword to desired password.
 ```
 mongo cache-db --port 27017 -u root -p SecretPassword --authenticationDatabase admin --eval "db.createUser({user: 'cache-db', pwd: 'SecretPassword', roles:[{role:'dbOwner', db: 'cache-db'}]});"
 ```
 
-**Add RMA-SERVER Stack and Deploy**
+**Add `rma-server` Stack and Deploy**
 
 Add the yaml configuration from RMA SERVER Stack yaml, Environment variables:
 
 * DB_NAME=rma-server
-* RMA_SERVER_VERSION=1.2.2
-* RMA_WARRANTY_VERSION=1.1.1
-* RMA_FRONTEND_VERSION=1.2.1
-* RMA_POS_VERSION=1.2.1
+* RMA_SERVER_VERSION=latest or 1.2.2
+* RMA_WARRANTY_VERSION=latest or 1.1.1
+* RMA_FRONTEND_VERSION= latest or 1.2.1
+* RMA_POS_VERSION=latest or 1.0.0
 * DB_USER=rma-server
 * DB_PASSWORD=SecretPassword
 * CACHE_DB_NAME=cache-db
@@ -422,14 +422,14 @@ Add the yaml configuration from RMA SERVER Stack yaml, Environment variables:
 * CACHE_DB_PASSWORD=SecretPassword
 * SITE=stag-rma.excelbd.com
 * WARRANTY_SITE=stag-warranty.excelbd.com
-* POS_SITE=stag-warranty.excelbd.com
+* POS_SITE=stag-pos.excelbd.com
 
 ```
 version: "3.7"
 
 services:
   rma-frontend:
-    image: registry.gitlab.com/castlecraft/excel-rma/rma-frontend:latest
+    image: registry.gitlab.com/castlecraft/excel-rma/rma-frontend:${RMA_FRONTEND_VERSION?Variable RMA_FRONTEND_VERSION not set}
     environment:
       - API_HOST=rma-server
       - API_PORT=8800
@@ -454,7 +454,7 @@ services:
         - "traefik.http.services.rma-frontend.loadbalancer.server.port=8080"
 
   rma-warranty:
-    image: registry.gitlab.com/castlecraft/excel-rma/rma-warranty:latest
+    image: registry.gitlab.com/castlecraft/excel-rma/rma-warranty:${RMA_WARRANTY_VERSION?Variable RMA_WARRANTY_VERSION not set}
     environment:
       - API_HOST=rma-server
       - API_PORT=8800
@@ -479,7 +479,7 @@ services:
         - "traefik.http.services.rma-warranty.loadbalancer.server.port=8080"
 
   rma-pos:
-    image: registry.gitlab.com/castlecraft/excel-rma/rma-pos:latest
+    image: registry.gitlab.com/castlecraft/excel-rma/rma-pos:${RMA_POS_VERSION?Variable RMA_POS_VERSION not set}
     environment:
       - API_HOST=rma-server
       - API_PORT=8800
@@ -504,7 +504,7 @@ services:
         - "traefik.http.services.rma-pos.loadbalancer.server.port=8080"
 
   rma-server:
-    image: registry.gitlab.com/castlecraft/excel-rma/rma-server:latest
+    image: registry.gitlab.com/castlecraft/excel-rma/rma-server:${RMA_SERVER_VERSION?Variable RMA_SERVER_VERSION not set}
     deploy:
       restart_policy:
         condition: on-failure
