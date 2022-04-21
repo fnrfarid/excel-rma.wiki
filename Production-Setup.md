@@ -414,6 +414,7 @@ Add the yaml configuration from RMA SERVER Stack yaml, Environment variables:
 * RMA_SERVER_VERSION=1.2.2
 * RMA_WARRANTY_VERSION=1.1.1
 * RMA_FRONTEND_VERSION=1.2.1
+* RMA_POS_VERSION=1.2.1
 * DB_USER=rma-server
 * DB_PASSWORD=SecretPassword
 * CACHE_DB_NAME=cache-db
@@ -421,13 +422,14 @@ Add the yaml configuration from RMA SERVER Stack yaml, Environment variables:
 * CACHE_DB_PASSWORD=SecretPassword
 * SITE=stag-rma.excelbd.com
 * WARRANTY_SITE=stag-warranty.excelbd.com
+* POS_SITE=stag-warranty.excelbd.com
 
 ```
 version: "3.7"
 
 services:
   rma-frontend:
-    image: registry.gitlab.com/castlecraft/excel-rma/rma-frontend:${RMA_FRONTEND_VERSION?Variable RMA_FRONTEND_VERSION not set}
+    image: registry.gitlab.com/castlecraft/excel-rma/rma-frontend:latest
     environment:
       - API_HOST=rma-server
       - API_PORT=8800
@@ -452,7 +454,7 @@ services:
         - "traefik.http.services.rma-frontend.loadbalancer.server.port=8080"
 
   rma-warranty:
-    image: registry.gitlab.com/castlecraft/excel-rma/rma-warranty:${RMA_WARRANTY_VERSION?Variable RMA_WARRANTY_VERSION not set}
+    image: registry.gitlab.com/castlecraft/excel-rma/rma-warranty:latest
     environment:
       - API_HOST=rma-server
       - API_PORT=8800
@@ -476,8 +478,33 @@ services:
         - "traefik.http.routers.rma-warranty-https.tls.certresolver=le"
         - "traefik.http.services.rma-warranty.loadbalancer.server.port=8080"
 
+  rma-pos:
+    image: registry.gitlab.com/castlecraft/excel-rma/rma-pos:latest
+    environment:
+      - API_HOST=rma-server
+      - API_PORT=8800
+    networks:
+      - mongodb-network
+      - traefik-public
+    deploy:
+      restart_policy:
+        condition: on-failure
+      labels:
+        - "traefik.enable=true"
+        - "traefik.docker.network=traefik-public"
+        - "traefik.constraint-label=traefik-public"
+        - "traefik.http.routers.rma-pos.rule=Host(`${POS_SITE?Variable POS_SITE not set}`)"
+        - "traefik.http.routers.rma-pos.entrypoints=http"
+        - "traefik.http.routers.rma-pos.middlewares=https-redirect"
+        - "traefik.http.middlewares.rma-pos.headers.contentTypeNosniff=true"
+        - "traefik.http.routers.rma-pos-https.rule=Host(`${POS_SITE?Variable POS_SITE not set}`)"
+        - "traefik.http.routers.rma-pos-https.entrypoints=https"
+        - "traefik.http.routers.rma-pos-https.tls=true"
+        - "traefik.http.routers.rma-pos-https.tls.certresolver=le"
+        - "traefik.http.services.rma-pos.loadbalancer.server.port=8080"
+
   rma-server:
-    image: registry.gitlab.com/castlecraft/excel-rma/rma-server:${RMA_SERVER_VERSION?Variable RMA_SERVER_VERSION not set}
+    image: registry.gitlab.com/castlecraft/excel-rma/rma-server:latest
     deploy:
       restart_policy:
         condition: on-failure
@@ -500,6 +527,7 @@ networks:
     external: true
   mongodb-network:
     external: true
+
 ```
 
 ### Configure the rma-server connection to ERPNext
