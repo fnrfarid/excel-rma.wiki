@@ -1,6 +1,6 @@
 ### Start
 
-Configure A records for portainer, traefik, various apps:
+Muake changes to URLs as required. Configure A records for portainer, traefik, various apps:
 
 * Add A record for stag-portainer.excelbd.com pointing the public IP
 * Add A record for stag-traefik.excelbd.com pointing the public IP
@@ -39,7 +39,7 @@ docker node update --label-add traefik-public.traefik-public-certificates=true $
 export EMAIL=farid@excelbd.com
 export DOMAIN=stag-traefik.excelbd.com
 export USERNAME=admin
-//AVOID all sorts of characters [~!@#$%, etc.] as a pass
+//AVOID all sorts of characters [~!@#$%, etc.] as a pass, sometimes gives error
 export PASSWORD=Admin123
 export HASHED_PASSWORD=$(openssl passwd -apr1 $PASSWORD)
 //Deploy the stack
@@ -85,19 +85,19 @@ LongSecretPassword // Set your pass here.
 
 Stacks > Add Stacks > frappe-mariadb
 
+**Change the password in the yaml or make it environment variable**
+
 Add the yaml configuration from 
 ```
 version: "3.7"
 
 services:
   mariadb-master:
-    image: 'bitnami/mariadb:10.3'
+    image: 'bitnami/mariadb:10.6.7'
     deploy:
       restart_policy:
         condition: on-failure
-    configs:
-      - source: frappe-mariadb-config
-        target: /opt/bitnami/mariadb/conf/bitnami/my_custom.cnf
+          
     networks:
       - frappe-network
     secrets:
@@ -109,15 +109,16 @@ services:
       - MARIADB_REPLICATION_USER=repl_user
       - MARIADB_REPLICATION_PASSWORD_FILE=/run/secrets/frappe-mariadb-root-password
       - MARIADB_ROOT_PASSWORD_FILE=/run/secrets/frappe-mariadb-root-password
+      - MARIADB_CHARACTER_SET= utf8mb4
+      - MARIADB_COLLATE= utf8mb4_unicode_ci
+      - MARIADB_ROOT_PASSWORD= StagAdmin#123
+      - MARIADB_EXTRA_FLAGS= --skip-character-set-client-handshake --skip-innodb-read-only-compressed
 
   mariadb-slave:
-    image: 'bitnami/mariadb:10.3'
+    image: 'bitnami/mariadb:10.6.7'
     deploy:
       restart_policy:
         condition: on-failure
-    configs:
-      - source: frappe-mariadb-config
-        target: /opt/bitnami/mariadb/conf/bitnami/my_custom.cnf
     networks:
       - frappe-network
     secrets:
@@ -131,6 +132,10 @@ services:
       - MARIADB_MASTER_HOST=mariadb-master
       - MARIADB_MASTER_PORT_NUMBER=3306
       - MARIADB_MASTER_ROOT_PASSWORD_FILE=/run/secrets/frappe-mariadb-root-password
+      - MARIADB_CHARACTER_SET= utf8mb4
+      - MARIADB_COLLATE= utf8mb4_unicode_ci
+      - MARIADB_ROOT_PASSWORD= StagAdmin#123
+      - MARIADB_EXTRA_FLAGS= --skip-character-set-client-handshake --skip-innodb-read-only-compressed
 
 volumes:
   mariadb_master_data:
@@ -157,12 +162,12 @@ Stacks > Add Stacks > frappe-bench-v12
 Add the yaml configuration and Use environment variables mentioned below:
 
 * FRAPPE_VERSION= v12.13.0
-* EXCEL_ERPNEXT_VERSION= v12.2.0
+* EXCEL_ERPNEXT_VERSION= v12.10.0
 * MARIADB_HOST= frappe-mariadb_mariadb-master
 * SITES variable is list of sites in back tick and separated by comma
 * SITES=
 ```
-`erp.excelbd.com`,`erp.eistld.org`
+`stag-erp.excelbd.com`, `stag-erp2.excelbd.com`
 ```
 
 ```
@@ -338,7 +343,7 @@ Env variables:
 
 Other variables
 
-* Select Image docker io frappe/erpnext-worker: `registry.gitlab.com/castlecraft/excel_erpnext/excel-erpnext-worker:v12.0.10`
+* Select Image docker io frappe/erpnext-worker: `registry.gitlab.com/castlecraft/excel_erpnext/excel-erpnext-worker:v12.10.0`
 * Set command : new
 * Set Entry Point: docker-entrypoint.sh
 * Set Container: /home/frappe/frappe-bench/sites
@@ -536,27 +541,28 @@ Make a post request using RESTer extension from Google Chrome Store
 then copy this json on the body and select json from the right corner menu.
 ```
 {
-  "appURL" : "https://rma.excelbd.com",
-  "warrantyAppURL" : "https://warranty.excelbd.com",
+  "appURL" : "https://stag-rma.excelbd.com",
+  "warrantyAppURL" : "https://stag-warranty.excelbd.com",
+  "posAppURL" : "https://stag-pos.excelbd.com",
   "frontendClientId" : "XXXXXXXXXXXXXXXXXXX",
   "backendClientId" : "XXXXXXXXXXXXXXXXXXX",
   "serviceAccountUser" : "bot@excelbd.com",
   "serviceAccountSecret" : "XXXXXXXXXXXXXXXXXXX",
-  "authServerURL" : "https://erp.excelbd.com",
+  "authServerURL" : "https://stag-erp.excelbd.com",
   "serviceAccountApiKey" : "XXXXXXXXXXXXXXXXXXX",
   "serviceAccountApiSecret" : "XXXXXXXXXXXXXXXXXXX"
 }
 ```
 
-To get the backendClientId: Login to erp.example.com as System Admin user, go to oAuth Client List to add a Client.
+To get the backendClientId: Login to stag-erp.example.com as System Admin user, go to oAuth Client List to add a Client.
 
 * Name: RMA Server
 * Skip Authorization
-* URL+Redirected URIs: https://rma.excelbd.com/api/direct/callback
+* URL+Redirected URIs: https://stag-rma.excelbd.com/api/direct/callback
 
 The app client ID is the backendClientId.
 
-To get the serviceAccountUser: We need to add a System Admin user named service_account using bot@excelbd.com as the email. Whatever the email address name is, that should be there on the json body as the serviceAccountUser. The account password is the serviceAccountSecret.
+To get the serviceAccountUser: We need to add a System Admin user named service_account using bot@site.com as the email. Whatever the email address name is, that should be there on the json body as the serviceAccountUser. The account password is the serviceAccountSecret.
 
 To get the serviceAccountUser: Below the service account user details, under API Access, generate the key and save the pop up password. This should be the serviceAccountApiSecret. The key is serviceAccountApiKey .
 
@@ -567,15 +573,15 @@ To get the frontendClientID: Create another oAuth client.
 * Redirected URIs:
 
 ```
-https://rma.excelbd.com/callback https://rma.excelbd.com/silent-refresh.html https://warranty.excelbd.com/callback https://warranty.excelbd.com/silent-refresh.html
+https://stag-rma.excelbd.com/callback https://stag-rma.excelbd.com/silent-refresh.html https://stag-warranty.excelbd.com/callback https://stag-warranty.excelbd.com/silent-refresh.html https://stag-pos.excelbd.com/callback https://stag-pos.excelbd.com/silent-refresh.html
 ```
 
-* Default URI: `https://rma.excelbd.com/callback`
+* Default URI: `https://stag-rma.excelbd.com/callback`
 * Advance Settings: Grant Type> Implicit, Response Type> Token
 
 The app client ID is the frontendClientID.
 
-Once all the variables are collected, the RESTer Method should be POST and the URL should be `https://rma.excelbd.com/api/setup`
+Once all the variables are collected, the RESTer Method should be **POST and the URL should be `https://stag-rma.excelbd.com/api/setup`**
 
 Under the header section it should be Name> Content-Type, Value> application/json
 
@@ -583,9 +589,9 @@ Now, sending the request should be successful. To complete the connection, now w
 
 * Not enabled
 * Login Provider: Frappe
-* Base URL: https://erp.excelbd.com
+* Base URL: https://stag-erp.excelbd.com
 
-Now rma.excelbd.com should allow me to login via Frappe.
+Now stag-rma.excelbd.com should allow me to login via Frappe.
 
 **In case there's any mistake in MongoDB variables/RESTer variables**
 
@@ -602,7 +608,7 @@ Now rma.excelbd.com should allow me to login via Frappe.
 Create another POST request using RESTer. Make Sure to logout from ERPNext/RMA-Server completly and login again from incognito to avoid errors.
 
 * Method: POST
-* URL: https://rma.excelbd.com/api/settings/v1/setup_webhooks
+* URL: https://stag-rma.excelbd.com/api/settings/v1/setup_webhooks
 * Header: Authorization
 * Value: Bearer XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
