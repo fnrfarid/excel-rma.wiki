@@ -17,7 +17,7 @@ Let's get an understanding of the project and how things are structured.
 
 Let's begin with cloning the project and open this in a text editor.
 
-`git clone https://github.com/fnrfarid/excel-rma`
+`git clone https://gitlab.com/castlecraft/excel-rma`
 
 ![image](https://user-images.githubusercontent.com/31440952/157432523-9661c0f5-fecb-4ae1-b919-0611b91ab4d4.png)
 
