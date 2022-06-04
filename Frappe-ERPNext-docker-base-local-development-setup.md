@@ -11,6 +11,11 @@ git clone https://github.com/frappe/frappe_docker.git
 
 `cp -R devcontainer-example .devcontainer`
 
+4. Modify `docker-compose.yml` file under `.devcontainer` and add these lines under `frappe` section to make the localhost webhook working.
+```
+extra_hosts:
+      - "rma.localhost:172.17.0.1"
+```
 4. Copy example vscode config for devcontainer from `development/vscode-example` to `development/.vscode`. This will setup basic configuration for debugging.
 
 `cp -R development/vscode-example development/.vscode`
