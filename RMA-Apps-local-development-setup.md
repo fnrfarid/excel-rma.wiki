@@ -156,7 +156,7 @@ You should see something like this, we are good to go, it's done.
 
 
 
-# Don't follow this if database restored [ follow for blank database site configuration]
+# follow this method for blank database site configuration
 
 **Setup RMA Server**
 
@@ -239,7 +239,7 @@ For local development of webhooks you can setup local tunnel with localtunnel or
 OR setup ERPNext locally and set host in webhook url as http://172.17.0.1:8800, requires good performance development laptop/computer.
 
 
-**Restore mongo database [rma-server only]**
+# Restore mongo database [rma-server only] and configure
 
 Download the mongo database, extract it to some local folder. There you will find a folder named `rma-server`
 
