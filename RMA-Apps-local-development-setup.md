@@ -156,9 +156,11 @@ You should see something like this, we are good to go, it's done.
 
 **Restore mongo database [rma-server only]**
 
+Download the mongo database, extract it to some local folder. There you will find a folder named `rma-server`
+
 Run this command from terminal to restore the mongo database. 
 
-`mongorestore --db rma-server /home/farid/Downloads/dump/rma-server -u rma-server -p admin`
+`mongorestore --db rma-server /path_to/dump/rma-server -u rma-server -p admin`
 
 1. Now, let's update the server_settings. Login to mongo, `use rma-server` database
 2. Run the command, change the variables as required. Before running this, generate the `serviceAccountApiSecret` again for the account and replace it. As we are restoring database, frontend/backend client id doesn't change, service account already exists, check the erpnext site name and then run this.
