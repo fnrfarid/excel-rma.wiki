@@ -47,6 +47,9 @@ bench --site erpnext.localhost install-app excel_erpnext
 bench start
 ```
 9. Once bench is started, `erpnext.localhost` will run as the local erpnext setup with our custom frappe app excel_erpnext. You can change the site name, password in the commands above if required. `Login user: administrator, pass: admin`
+
+# If you want to restore a database on local to have some data to get start with, then follow this
+
 10. Download the database file from the provided links, move the downloaded database file to the frappe_docker/development directory. 
 10. **Restore the mariadb database** by running `bench --site erpnext.localhost --force restore /workspace/development/path_to_database_file`
 11. If restore is successful, then login to the application again with `bot@excelbd.com` & `Admin123` credentials and create other users as required. As this is a system admin account, you can create other things with this account.
