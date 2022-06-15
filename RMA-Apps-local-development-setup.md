@@ -154,86 +154,7 @@ You should see something like this, we are good to go, it's done.
 
 ![image](https://user-images.githubusercontent.com/31440952/157432886-7417f9bf-9722-4adc-b4d1-d674300515b2.png)
 
-**Restore mongo database [rma-server only]**
 
-Download the mongo database, extract it to some local folder. There you will find a folder named `rma-server`
-
-Run this command from terminal to restore the mongo database. 
-
-`mongorestore --db rma-server /path_to/dump/rma-server -u rma-server -p admin`
-
-1. Now, let's update the server_settings. Login to mongo, `use rma-server` database
-2. Run the command, change the variables as required. Before running this, generate the `serviceAccountApiSecret` again for the account and replace it. As we are restoring database, frontend/backend client id doesn't change, service account already exists, check the erpnext site name and then run this.
-
-```
-db.server_settings.updateOne({},{
-    $set:{
-	"_id" : ObjectId("6006d045e4f635000e6f3239"),
-	"service" : "rma-server",
-	"uuid" : "7fc41ee6-20a9-4935-ac9a-d1706840a151",
-	"appURL" : "http://rma.localhost:4700",
-	"warrantyAppURL" : "http://warranty.localhost:4800",
-	"frontendClientId" : "644702c6d2",
-	"backendClientId" : "fdc50c40ef",
-	"serviceAccountUser" : "bot@excelbd.com",
-	"serviceAccountSecret" : "Admin123",
-	"authServerURL" : "http://erpnext.localhost:8000",
-	"serviceAccountApiKey" : "0769d0840946134",
-	"serviceAccountApiSecret" : "dd092de93848195",
-	"profileURL" : "http://erpnext.localhost:8000/api/method/frappe.integrations.oauth2.openid_profile",
-	"authorizationURL" : "http://erpnext.localhost:8000/api/method/frappe.integrations.oauth2.authorize",
-	"tokenURL" : "http://erpnext.localhost:8000/api/method/frappe.integrations.oauth2.get_token",
-	"revocationURL" : "http://erpnext.localhost:8000/api/method/frappe.integrations.oauth2.revoke_token",
-	"scope" : [
-		"all",
-		"openid"
-	],
-	"webhookApiKey" : "345ffe5cf09d323c75b8f144fc2f5245e1bf89a41a149c032f14faa805f12237fa79b735c9e55ea33edb17803c31e4955702ffcde37ce9fbde85c62982439b7c",
-	"timeZone" : "Asia/Dhaka",
-	"defaultCompany" : "Excel Technologies Ltd.",
-	"sellingPriceList" : "Standard Selling",
-	"debtorAccount" : "10203 - Accounts Receivable - ETL",
-	"transferWarehouse" : "Work In Progress - ETL",
-	"validateStock" : true,
-	"footerImageURL" : "https://www.excelbd.com/wp-content/uploads/2021/02/SINV-Footer.jpg",
-	"footerWidth" : 530,
-	"headerImageURL" : "https://www.excelbd.com/wp-content/uploads/2020/07/ETL-header.jpg",
-	"headerWidth" : 500,
-	"brand" : {
-		"faviconURL" : "https://www.excelbd.com/wp-content/uploads/2021/03/Fav-Icon.png"
-	},
-	"backdatedInvoices" : true,
-	"posAppURL" : "http://pos.localhost:4900"
-}
-})
-```
-
-3. Now, go to oAuth client list of the restored erpnext site and change the URIs from testrma.excelbd.com/testwarranty.excelbd.com to rma.localhost:4700, warranty.localhost:4800, pos.localhost:4900 etc.
-
-4. Once oAuth clients are updated, mongo server_settings is updated, let's go ahead and start frontend [rma.localhost] 
-
-**What about frontend(s)?**
-
-This app has 2 frontends
-
-* packages/rma-frontend
-* packages/rma-warranty
-
-**How to start rma-frontend?**
-
-```
-cd packages/rma-frontend
-npm i
-npm run start
-```
-rma.localhost:4700 now should redirect to erpnext.localhost:8000 successfully. Make sure to login to erpnext except root administrator and service account.
-
-**How to start rma-warranty?**
-```
-cd packages/rma-warranty
-npm i
-npm run start
-```
 
 # Don't follow this if database restored [ follow for blank database site configuration]
 
@@ -316,3 +237,85 @@ This will create Webhooks in ERPNext synchronously. If it fails, delete the crea
 For local development of webhooks you can setup local tunnel with localtunnel or ngrok.
 
 OR setup ERPNext locally and set host in webhook url as http://172.17.0.1:8800, requires good performance development laptop/computer.
+
+
+**Restore mongo database [rma-server only]**
+
+Download the mongo database, extract it to some local folder. There you will find a folder named `rma-server`
+
+Run this command from terminal to restore the mongo database. 
+
+`mongorestore --db rma-server /path_to/dump/rma-server -u rma-server -p admin`
+
+1. Now, let's update the server_settings. Login to mongo, `use rma-server` database
+2. Run the command, change the variables as required. Before running this, generate the `serviceAccountApiSecret` again for the account and replace it. As we are restoring database, frontend/backend client id doesn't change, service account already exists, check the erpnext site name and then run this.
+
+```
+db.server_settings.updateOne({},{
+    $set:{
+	"_id" : ObjectId("6006d045e4f635000e6f3239"),
+	"service" : "rma-server",
+	"uuid" : "7fc41ee6-20a9-4935-ac9a-d1706840a151",
+	"appURL" : "http://rma.localhost:4700",
+	"warrantyAppURL" : "http://warranty.localhost:4800",
+	"frontendClientId" : "644702c6d2",
+	"backendClientId" : "fdc50c40ef",
+	"serviceAccountUser" : "bot@excelbd.com",
+	"serviceAccountSecret" : "Admin123",
+	"authServerURL" : "http://erpnext.localhost:8000",
+	"serviceAccountApiKey" : "0769d0840946134",
+	"serviceAccountApiSecret" : "dd092de93848195",
+	"profileURL" : "http://erpnext.localhost:8000/api/method/frappe.integrations.oauth2.openid_profile",
+	"authorizationURL" : "http://erpnext.localhost:8000/api/method/frappe.integrations.oauth2.authorize",
+	"tokenURL" : "http://erpnext.localhost:8000/api/method/frappe.integrations.oauth2.get_token",
+	"revocationURL" : "http://erpnext.localhost:8000/api/method/frappe.integrations.oauth2.revoke_token",
+	"scope" : [
+		"all",
+		"openid"
+	],
+	"webhookApiKey" : "345ffe5cf09d323c75b8f144fc2f5245e1bf89a41a149c032f14faa805f12237fa79b735c9e55ea33edb17803c31e4955702ffcde37ce9fbde85c62982439b7c",
+	"timeZone" : "Asia/Dhaka",
+	"defaultCompany" : "Excel Technologies Ltd.",
+	"sellingPriceList" : "Standard Selling",
+	"debtorAccount" : "10203 - Accounts Receivable - ETL",
+	"transferWarehouse" : "Work In Progress - ETL",
+	"validateStock" : true,
+	"footerImageURL" : "https://www.excelbd.com/wp-content/uploads/2021/02/SINV-Footer.jpg",
+	"footerWidth" : 530,
+	"headerImageURL" : "https://www.excelbd.com/wp-content/uploads/2020/07/ETL-header.jpg",
+	"headerWidth" : 500,
+	"brand" : {
+		"faviconURL" : "https://www.excelbd.com/wp-content/uploads/2021/03/Fav-Icon.png"
+	},
+	"backdatedInvoices" : true,
+	"posAppURL" : "http://pos.localhost:4900"
+}
+})
+```
+
+3. Now, go to oAuth client list of the restored erpnext site and change the URIs from testrma.excelbd.com/testwarranty.excelbd.com to rma.localhost:4700, warranty.localhost:4800, pos.localhost:4900 etc.
+
+4. Once oAuth clients are updated, mongo server_settings is updated, let's go ahead and start frontend [rma.localhost] 
+
+**What about frontend(s)?**
+
+This app has 2 frontends
+
+* packages/rma-frontend
+* packages/rma-warranty
+
+**How to start rma-frontend?**
+
+```
+cd packages/rma-frontend
+npm i
+npm run start
+```
+rma.localhost:4700 now should redirect to erpnext.localhost:8000 successfully. Make sure to login to erpnext except root administrator and service account.
+
+**How to start rma-warranty?**
+```
+cd packages/rma-warranty
+npm i
+npm run start
+```
