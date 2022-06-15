@@ -235,7 +235,7 @@ npm i
 npm run start
 ```
 
-# Follow Setup Server Settings, to setup RMA-Server
+# Don't follow this if database restored [ follow for blank database site configuration]
 
 **Setup RMA Server**
 
