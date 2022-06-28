@@ -241,6 +241,8 @@ OR setup ERPNext locally and set host in webhook url as http://172.17.0.1:8800, 
 
 # Restore mongo database [rma-server only] and configure
 
+Download link [Database](https://files-for-excel-bd.s3.ap-southeast-1.amazonaws.com/20220612000013.tar.gz)
+
 Download the mongo database, extract it to some local folder. There you will find a folder named `rma-server`
 
 Run this command from terminal to restore the mongo database. 
