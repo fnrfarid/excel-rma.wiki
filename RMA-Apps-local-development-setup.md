@@ -218,6 +218,7 @@ npm run start
 ```
 
 **Setup Webhooks**
+
 Delete all webhooks from ERPNext and then send a post request to create the webhooks again with localhost. To get the bearer token, you have to login to rma.localhost and from browser developer tool, application tab > storage > IndexedDD> excel-rma > key pair values
 
 
@@ -229,6 +230,9 @@ Headers:
 }
 ```
 
+Now Everything should run properly, you can create invoices or other things and start working on the apps.
+
+-------------------------------------------
 
 # follow this method for blank database site configuration
 
