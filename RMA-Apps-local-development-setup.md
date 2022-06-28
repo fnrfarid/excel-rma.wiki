@@ -156,88 +156,6 @@ You should see something like this, we are good to go, it's done.
 
 
 
-# follow this method for blank database site configuration
-
-**Setup RMA Server**
-
-Make sure the server and frontend under development is running
-
-You will need access to an ERPNext instance for this, you can setup one locally 
-
-* `rma-server` runs on port 8800.
-* `rma-frontend` runs on port 4700.
-* `rma-warranty` runs on port 4800.
-
-**Setup Server**
-
-Request URL:
-
-`POST http://rma.localhost:4700/api/setup`
-
-Request Body:
-```
-{
-  "appURL" : "http://rma.localhost:4700",
-  "warrantyAppURL" : "http://warranty.localhost:4800",
-  "frontendClientId" : "e1c60f6992",
-  "backendClientId" : "d4f775e6f4",
-  "serviceAccountUser" : "service@erpnext.com",
-  "serviceAccountSecret" : "<create  a service account>",
-  "authServerURL" : "https://erpnext.localhost",
-  "serviceAccountApiKey" : "<created account>",
-  "serviceAccountApiSecret" : "<created account>"
-}
-```
-
-After this setup, you can login on `http://rma.localhost:4700` should work via the site that its setup against. e.g. https://erpnext.localhost
-
-For setting up other defaults you can go to `Menu > Settings > Server` and setup necessary things. `Warehouse` and `Debtor Account` needs `Default Company` to be set first.
-
-Setup everything except for `Warehouse `and `Debtor Account` and logout. After logging in again, Warehouse and Debtor Account will show a dropdown list. Select warehouse and account and update settings.
-
-If you have any error on login/redirect please check your client and API credentials and try to setup again.
-
-To reset settings, Follow these steps.
-
-**Go to MongoDB**
-```
-mongo -u root --authenticationDatabase admin -p admin
-Select your database and drop server_settings collection.
-> show database;
-
-admin                0.000GB
-cache-db             0.000GB
-config               0.000GB
-local                0.000GB
-rma-server           0.097GB
-
-> use rma-server;
-> db.server_settings.drop();
-or to drop databases
-
-> use rma-server;
-> db.dropDatabase();
-> use cache-db;
-> db.dropDatabase();
-
-```
-You can now re-setup from beginning.
-
-**Setup Webhooks**
-
-`POST http://rma.localhost:4700/api/settings/v1/setup_webhooks`
-Headers:
-```
-{
-  "Authorization": "Bearer <system manager token>"
-}
-```
-This will create Webhooks in ERPNext synchronously. If it fails, delete the created webhooks from ERPNext and make this request again.
-
-For local development of webhooks you can setup local tunnel with localtunnel or ngrok.
-
-OR setup ERPNext locally and set host in webhook url as http://172.17.0.1:8800, requires good performance development laptop/computer.
-
 
 # Restore mongo database [rma-server only] and configure
 
@@ -321,3 +239,87 @@ cd packages/rma-warranty
 npm i
 npm run start
 ```
+
+
+# follow this method for blank database site configuration
+
+**Setup RMA Server**
+
+Make sure the server and frontend under development is running
+
+You will need access to an ERPNext instance for this, you can setup one locally 
+
+* `rma-server` runs on port 8800.
+* `rma-frontend` runs on port 4700.
+* `rma-warranty` runs on port 4800.
+
+**Setup Server**
+
+Request URL:
+
+`POST http://rma.localhost:4700/api/setup`
+
+Request Body:
+```
+{
+  "appURL" : "http://rma.localhost:4700",
+  "warrantyAppURL" : "http://warranty.localhost:4800",
+  "frontendClientId" : "e1c60f6992",
+  "backendClientId" : "d4f775e6f4",
+  "serviceAccountUser" : "service@erpnext.com",
+  "serviceAccountSecret" : "<create  a service account>",
+  "authServerURL" : "https://erpnext.localhost",
+  "serviceAccountApiKey" : "<created account>",
+  "serviceAccountApiSecret" : "<created account>"
+}
+```
+
+After this setup, you can login on `http://rma.localhost:4700` should work via the site that its setup against. e.g. https://erpnext.localhost
+
+For setting up other defaults you can go to `Menu > Settings > Server` and setup necessary things. `Warehouse` and `Debtor Account` needs `Default Company` to be set first.
+
+Setup everything except for `Warehouse `and `Debtor Account` and logout. After logging in again, Warehouse and Debtor Account will show a dropdown list. Select warehouse and account and update settings.
+
+If you have any error on login/redirect please check your client and API credentials and try to setup again.
+
+To reset settings, Follow these steps.
+
+**Go to MongoDB**
+```
+mongo -u root --authenticationDatabase admin -p admin
+Select your database and drop server_settings collection.
+> show database;
+
+admin                0.000GB
+cache-db             0.000GB
+config               0.000GB
+local                0.000GB
+rma-server           0.097GB
+
+> use rma-server;
+> db.server_settings.drop();
+or to drop databases
+
+> use rma-server;
+> db.dropDatabase();
+> use cache-db;
+> db.dropDatabase();
+
+```
+You can now re-setup from beginning.
+
+**Setup Webhooks**
+
+`POST http://rma.localhost:4700/api/settings/v1/setup_webhooks`
+Headers:
+```
+{
+  "Authorization": "Bearer <system manager token>"
+}
+```
+This will create Webhooks in ERPNext synchronously. If it fails, delete the created webhooks from ERPNext and make this request again.
+
+For local development of webhooks you can setup local tunnel with localtunnel or ngrok.
+
+OR setup ERPNext locally and set host in webhook url as http://172.17.0.1:8800, requires good performance development laptop/computer.
+
