@@ -178,13 +178,13 @@ db.server_settings.updateOne({},{
 	"backendClientId" : "fdc50c40ef",
 	"serviceAccountUser" : "bot@excelbd.com",
 	"serviceAccountSecret" : "Admin123",
-	"authServerURL" : "http://erpnext.localhost:8000",
+	"authServerURL" : "http://excel_erpnext.localhost:8000",
 	"serviceAccountApiKey" : "0769d0840946134",
-	"serviceAccountApiSecret" : "dd092de93848195",
-	"profileURL" : "http://erpnext.localhost:8000/api/method/frappe.integrations.oauth2.openid_profile",
-	"authorizationURL" : "http://erpnext.localhost:8000/api/method/frappe.integrations.oauth2.authorize",
-	"tokenURL" : "http://erpnext.localhost:8000/api/method/frappe.integrations.oauth2.get_token",
-	"revocationURL" : "http://erpnext.localhost:8000/api/method/frappe.integrations.oauth2.revoke_token",
+	"serviceAccountApiSecret" : "##################",
+	"profileURL" : "http://excel_erpnext.localhost:8000/api/method/frappe.integrations.oauth2.openid_profile",
+	"authorizationURL" : "http://excel_erpnext.localhost:8000/api/method/frappe.integrations.oauth2.authorize",
+	"tokenURL" : "http://excel_erpnext.localhost:8000/api/method/frappe.integrations.oauth2.get_token",
+	"revocationURL" : "http://excel_erpnext.localhost:8000/api/method/frappe.integrations.oauth2.revoke_token",
 	"posAppURL" : "http://pos.localhost:4900"
 }
 })
